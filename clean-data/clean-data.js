@@ -258,6 +258,7 @@
   function loadDataset(dataset, fileName, source) {
     window.RowMendAnalytics?.setContext({ dataset_origin:source === 'demo' ? 'demo' : 'user_file' });
     if (!dataset.headers.length) throw new Error('No columns were found in the file.');
+    track('dataset_loaded', { area:'clean_data', dataset_origin:source === 'demo' ? 'demo' : 'user_file', file_type:source === 'demo' ? 'demo' : (String(fileName).split('.').pop() || '').toLowerCase() });
     state.original = {
       headers:[...dataset.headers],
       rows:dataset.rows.map(row => ({ ...row }))
