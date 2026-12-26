@@ -171,6 +171,7 @@
 
   function profileDataset(dataset, fileName, source) {
     window.RowMendAnalytics?.setContext({ dataset_origin:source === 'demo' ? 'demo' : 'user_file' });
+    track('dataset_loaded', { area:'profile_data', dataset_origin:source === 'demo' ? 'demo' : 'user_file', file_type:source === 'demo' ? 'demo' : (String(fileName).split('.').pop() || '').toLowerCase() });
     state.dataset = dataset;
     state.fileName = fileName;
     state.profile = core.profileDataset(dataset.rows, dataset.headers);
@@ -236,7 +237,7 @@
     profileDataset(dataset, 'customers-profile-demo.csv', 'demo');
     setMessage('Demo dataset loaded.', 'success');
     track('profile_demo_loaded', { dataset_origin:'demo' });
-    track('dataset_loaded', { area:'profile_data', dataset_origin:'demo', file_type:'demo' });
+
   }
 
   function download(content, fileName, type) {
