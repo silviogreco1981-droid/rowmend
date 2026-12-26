@@ -91,10 +91,12 @@
     });
   }
 
-  function eventProperties(properties) {
+  function eventProperties(eventName, properties) {
     const props = properties && typeof properties === 'object' ? properties : {};
     const isDemo = props.demo === true || props.source === 'demo' ||
-      props.dataset_origin === 'demo' || /(^|_)demo(_|$)/i.test(String(props.event_name || ''));
+      props.dataset_origin === 'demo' || pageContext.dataset_origin === 'demo' ||
+      pageContext.source_dataset_origin === 'demo' || pageContext.target_dataset_origin === 'demo' ||
+      /(^|_)demo(_|$)/i.test(String(eventName || ''));
     return {
       ...campaign,
       ...pageContext,
@@ -108,7 +110,7 @@
     if (!enabled || !window.umami?.track) return;
     while (queue.length) {
       const item = queue.shift();
-      window.umami.track(item.eventName, eventProperties(item.properties));
+      window.umami.track(item.eventName, eventProperties(item.eventName, item.properties));
     }
   }
 
@@ -127,7 +129,7 @@
     if (!enabled || !eventName) return false;
     const payload = properties || {};
     if (window.umami?.track) {
-      window.umami.track(eventName, eventProperties(payload));
+      window.umami.track(eventName, eventProperties(eventName, payload));
       return true;
     }
     if (queue.length < 100) queue.push({ eventName, properties: payload });
