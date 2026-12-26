@@ -96,7 +96,7 @@ Profiling, cleaning, data-contract checks, validation, mapping, workflow executi
 
 Minimal product analytics are used to understand whether people reach useful actions such as profiling a dataset, applying transformations, checking a data contract, loading a file, generating SQL, exporting cleaned data, comparing migrations, or saving a local profile/recipe/contract/project. RowMend does not intentionally send uploaded file contents, filenames, column names, generated SQL, target table names, validation results, profile names, or data values to analytics.
 
-See the live privacy notice for details.
+See the live privacy notice for details. The event taxonomy, demo-vs-real usage classification, analytics opt-out and reporting guidance are documented in [ANALYTICS.md](ANALYTICS.md).
 
 ## Product roadmap
 
