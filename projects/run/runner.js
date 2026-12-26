@@ -120,6 +120,7 @@
       const dataset = await readDataset(file);
       if (!dataset.headers.length) throw new Error('No columns were found in the dataset.');
 
+      window.RowMendAnalytics?.setContext({ dataset_origin:'user_file' });
       state.dataset = dataset;
       state.fileName = file.name;
       state.result = null;
@@ -135,8 +136,10 @@
       track('workflow_file_loaded', {
         rows:dataset.rows.length,
         columns:dataset.headers.length,
-        file_type:(file.name.split('.').pop() || '').toLowerCase()
+        file_type:(file.name.split('.').pop() || '').toLowerCase(),
+        dataset_origin:'user_file'
       });
+      track('dataset_loaded', { area:'workflow_runner', dataset_origin:'user_file', file_type:(file.name.split('.').pop() || '').toLowerCase() });
     } catch (error) {
       state.dataset = null;
       $('runWorkflow').disabled = true;
@@ -165,6 +168,7 @@
     };
     const dataset = nextVariant === 'changed' ? changed : baseline;
 
+    window.RowMendAnalytics?.setContext({ dataset_origin:'demo' });
     state.dataset = dataset;
     state.fileName = nextVariant === 'changed' ? 'demo-vendor-next.csv' : 'demo-vendor.csv';
     state.result = null;
@@ -196,7 +200,8 @@
       demo:true,
       demo_variant:nextVariant
     });
-    track('workflow_demo_loaded', { variant:nextVariant });
+    track('workflow_demo_loaded', { variant:nextVariant, demo:true });
+    track('dataset_loaded', { area:'workflow_runner', dataset_origin:'demo', file_type:'demo', demo_variant:nextVariant });
   }
 
   function metric(label, value, cls = '') {
