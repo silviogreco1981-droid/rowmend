@@ -376,7 +376,8 @@
 
   function render() { $('emptyState').classList.add('hidden'); $('results').classList.remove('hidden'); renderMapping(); renderDerived(); refreshProfiles(); }
 
-  function loadRows(rows,name='sample.csv'){
+  function loadRows(rows,name='sample.csv',origin='user_file'){
+    window.RowMendAnalytics?.setContext({ dataset_origin:origin });
     state.rows=normalizeRows(rows); state.headers=state.rows.length?Object.keys(state.rows[0]):[]; state.fileName=name;
     state.schema=inferSchema(state.rows,state.headers); state.config=defaultConfig(state.schema); state.sql=''; state.rowErrors=[];
     $('sqlOutput').textContent='Generate SQL to see it here.'; render();
@@ -389,11 +390,12 @@
     try {
       loadRows(await readFile(file),file.name);
       const ext=(file.name.split('.').pop() || '').toLowerCase();
-      track('file_loaded', { file_type: ext });
+      track('file_loaded', { file_type: ext, dataset_origin:'user_file' });
+      track('dataset_loaded', { area:'import_checker', dataset_origin:'user_file', file_type:ext });
       signalSuccess('loaded');
     } catch(e){ alert(e.message); }
   }
-  function loadDemoTracked(){ loadRows(sampleRows); track('demo_loaded'); signalSuccess('loaded'); }
+  function loadDemoTracked(){ loadRows(sampleRows,'sample.csv','demo'); track('demo_loaded', { dataset_origin:'demo' }); track('dataset_loaded', { area:'import_checker', dataset_origin:'demo', file_type:'demo' }); signalSuccess('loaded'); }
   function activateTab(name){ document.querySelectorAll('.tab').forEach(b=>b.classList.toggle('active',b.dataset.tab===name)); ['issues','mapping','schema','preview','sql'].forEach(n=>$(n+'Panel').classList.toggle('hidden',n!==name)); }
 
   function csvEscape(v){const s=String(v??'');return /[",\n\r]/.test(s)?`"${s.replace(/"/g,'""')}"`:s;}
