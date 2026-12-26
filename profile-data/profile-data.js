@@ -170,6 +170,7 @@
   }
 
   function profileDataset(dataset, fileName, source) {
+    window.RowMendAnalytics?.setContext({ dataset_origin:source === 'demo' ? 'demo' : 'user_file' });
     state.dataset = dataset;
     state.fileName = fileName;
     state.profile = core.profileDataset(dataset.rows, dataset.headers);
@@ -212,6 +213,7 @@
       profileDataset(dataset, file.name, 'file');
       setMessage(`${file.name} profiled locally.`, 'success');
       track('profile_file_loaded', {
+        dataset_origin:'user_file',
         file_type: (file.name.split('.').pop() || '').toLowerCase(),
         rows: dataset.rows.length,
         columns: dataset.headers.length
@@ -233,7 +235,8 @@
     const dataset = { headers:Object.keys(rows[0]), rows };
     profileDataset(dataset, 'customers-profile-demo.csv', 'demo');
     setMessage('Demo dataset loaded.', 'success');
-    track('profile_demo_loaded');
+    track('profile_demo_loaded', { dataset_origin:'demo' });
+    track('dataset_loaded', { area:'profile_data', dataset_origin:'demo', file_type:'demo' });
   }
 
   function download(content, fileName, type) {
