@@ -68,7 +68,12 @@
     wrap.appendChild(summary);
   }
 
-  const observer = new MutationObserver(() => {\n    observer.disconnect();\n    decorate();\n    const wrap = document.getElementById('mappingWrap');\n    if (wrap) observer.observe(wrap, { childList: true, subtree: true });\n  });
+  const observer = new MutationObserver(() => {
+    observer.disconnect();
+    decorate();
+    const wrap = document.getElementById('mappingWrap');
+    if (wrap) observer.observe(wrap, { childList: true, subtree: true });
+  });
   const start = () => {
     const wrap = document.getElementById('mappingWrap');
     if (!wrap) return;
