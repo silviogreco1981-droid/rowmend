@@ -25,6 +25,8 @@ jobs:
           node --check clean-data/clean-data.js
           node --check data-contract/data-contract.js
           node --check migration-check/migration-check.js
+          node --check smart-mapping-core.js
+          node --check migration-check/smart-mapping-ui.js
           node --check projects/projects.js
           node --check projects/run/runner.js
       - name: Run core tests
