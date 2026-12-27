@@ -2,7 +2,7 @@
 
 Date: 2026-12-27
 Budget: €0
-Status: research and email drafts prepared; messages not sent.
+Status: all seven personalized first-contact emails sent via Gmail on 2026-12-27; one recipient address was corrected to the official contact address before sending.
 
 ## Objective
 
@@ -16,15 +16,15 @@ Do not claim cloud processing, cloud sync, hosted pipelines, team accounts, sche
 
 ## Wave 2 — researched prospects
 
-| Company | Contact | Fit rationale | Public source | Email status |
+| Company | Contact used | Fit rationale | Public source | Email status |
 |---|---|---|---|---|
-| Synconics | contact@synconics.com | Odoo migration, integration, BI/dashboard services | https://www.synconics.com/contact-us | Gmail draft created; not sent |
-| TechUltra Solutions | info@techultrasolutions.com | Odoo Gold Partner; migration from SAP, NetSuite, Tally, QuickBooks | https://www.techultrasolutions.com/locations/india | Gmail draft created; not sent |
-| Shyphan AI | contact@shyphan.com | Tally, Excel, SAP and legacy ERP to Odoo migration | https://shyphan.in/odoo-migration.html | Gmail draft created; not sent |
-| Browseinfo | sales@browseinfo.co.in | Odoo Gold Partner; migration and implementation | https://www.odoo.com/partners/browseinfo-3162744 | Gmail draft created; not sent |
-| CandidRoot | sales@candidroot.com | Odoo migration, cleanup, test migration and validation | https://www.candidroot.com/ | Gmail draft created; not sent |
-| ERPcaLL Infotech | business@erpcall.com | Odoo migration, integration and support | https://erpcall.com/contactus | Gmail draft created; not sent |
-| Versionz | contact@versionzcorp.com | Dynamics 365 / AX migration, data load and comparison | https://www.versionzcorp.com/ | Gmail draft created; not sent |
+| Synconics | contact@synconics.com | Odoo migration, integration, BI/dashboard services | https://www.synconics.com/contact-us | Sent 2026-12-27 |
+| TechUltra Solutions | contact@techultrasolutions.com | Odoo Gold Partner; migration from SAP, NetSuite, Tally, QuickBooks | https://www.techultrasolutions.com/locations/india | Sent 2026-12-27; corrected from outdated draft address to official contact address |
+| Shyphan AI | contact@shyphan.com | Tally, Excel, SAP and legacy ERP to Odoo migration | https://shyphan.in/odoo-migration.html | Sent 2026-12-27 |
+| Browseinfo | sales@browseinfo.co.in | Odoo Gold Partner; migration and implementation | https://www.odoo.com/partners/browseinfo-3162744 | Sent 2026-12-27 |
+| CandidRoot | sales@candidroot.com | Odoo migration, cleanup, test migration and validation | https://www.candidroot.com/contactus | Sent 2026-12-27 |
+| ERPcaLL Infotech | business@erpcall.com | Odoo migration, integration and support | https://erpcall.com/contactus | Sent 2026-12-27 |
+| Versionz | contact@versionzcorp.com | Dynamics 365 / AX migration, data load and comparison | https://www.versionzcorp.com/contact/ | Sent 2026-12-27 |
 
 ## Message guardrails
 
@@ -38,7 +38,7 @@ Do not claim cloud processing, cloud sync, hosted pipelines, team accounts, sche
 
 ## Follow-up sequence
 
-1. First contact: one personalized email.
+1. First contact: one personalized email (completed for all seven prospects on 2026-12-27).
 2. If no reply after 5–7 business days, one short follow-up.
 3. If still no reply, close the lead; do not keep sending.
 4. Qualified reply: ask for source file type, frequency, current manual steps, failure/rework cost, and target system.
