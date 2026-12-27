@@ -33,6 +33,12 @@
       const index = Number(row.dataset.mapIndex);
       const item = latestMappings[index];
       if (!item) return;
+      const selectedTarget = row.querySelector('[data-role="target"]')?.value || '';
+      if (selectedTarget !== item.targetColumn) {
+        item.targetColumn = selectedTarget;
+        item.status = selectedTarget ? 'manual' : 'unmapped';
+        item.reason = selectedTarget ? 'Selected in the current project mapping' : 'No target selected';
+      }
       let note = row.querySelector('.smart-map-note');
       if (!note) {
         note = document.createElement('small');
