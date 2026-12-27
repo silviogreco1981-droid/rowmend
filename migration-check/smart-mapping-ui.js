@@ -30,18 +30,21 @@
     const wrap = document.getElementById('mappingWrap');
     if (!wrap || !wrap.querySelector('[data-map-index]')) return;
     wrap.querySelectorAll('[data-map-index]').forEach(row => {
-      if (row.querySelector('.smart-map-note')) return;
       const index = Number(row.dataset.mapIndex);
       const item = latestMappings[index];
       if (!item) return;
-      const note = document.createElement('small');
+      let note = row.querySelector('.smart-map-note');
+      if (!note) {
+        note = document.createElement('small');
+        note.className = 'smart-map-note';
+        row.appendChild(note);
+      }
       note.className = 'smart-map-note ' + item.status;
       note.textContent = item.targetColumn
-        ? item.confidence + '% · ' + item.reason
+        ? (item.status === 'manual' ? 'Manual selection' : item.confidence + '% · ' + item.reason)
         : item.status === 'ambiguous'
           ? 'Review · ' + item.reason
           : 'Unmapped · ' + item.reason;
-      row.appendChild(note);
     });
     const existing = wrap.querySelector('.smart-map-summary');
     if (existing) existing.remove();
@@ -64,6 +67,16 @@
     const wrap = document.getElementById('mappingWrap');
     if (!wrap) return;
     observer.observe(wrap, { childList: true, subtree: true });
+    wrap.addEventListener('change', event => {
+      const row = event.target.closest('[data-map-index]');
+      if (!row || !event.target.matches('[data-role="target"]')) return;
+      const item = latestMappings[Number(row.dataset.mapIndex)];
+      if (!item) return;
+      item.targetColumn = event.target.value;
+      item.status = event.target.value ? 'manual' : 'unmapped';
+      item.reason = event.target.value ? 'Manually selected by user' : 'No target selected';
+      decorate();
+    });
     const original = core.autoMapColumns;
     core.autoMapColumns = function (sourceColumns, targetColumns) {
       window.__rowMendLastTargetColumns = targetColumns.slice();
