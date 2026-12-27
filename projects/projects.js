@@ -188,7 +188,8 @@
       renderList();
       selectProject(project.id);
       setMessage(`Project "${project.name}" created locally.`, 'success');
-      track('project_created');
+      window.RowMendAnalytics?.setContext({ project_origin:'user_created' });
+      track('project_created', { project_origin:'user_created' });
     } catch (error) {
       setMessage(error.message || 'Unable to create the project.', 'error');
     }
@@ -246,7 +247,8 @@
 
       state.project = project;
       core.setActiveProject(project.id);
-      track('project_demo_created', { configured:core.projectCompletion(project).configured });
+      window.RowMendAnalytics?.setContext({ project_origin:'demo', dataset_origin:'demo' });
+      track('project_demo_created', { configured:core.projectCompletion(project).configured, project_origin:'demo', demo:true });
       window.location.href = core.projectUrl('/projects/run/', project.id) + '&demo=1';
     } catch (error) {
       setMessage(error.message || 'Unable to create the demo project.', 'error');
@@ -376,7 +378,8 @@
       renderList();
       selectProject(project.id);
       setMessage(`Imported project "${project.name}".`, 'success');
-      track('project_imported', { configured:core.projectCompletion(project).configured });
+      window.RowMendAnalytics?.setContext({ project_origin:'imported' });
+      track('project_imported', { configured:core.projectCompletion(project).configured, project_origin:'imported' });
     } catch (error) {
       setMessage(`Invalid project JSON: ${error.message}`, 'error');
     }

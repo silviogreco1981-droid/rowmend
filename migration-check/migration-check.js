@@ -359,8 +359,10 @@
     try {
       const data = await readCsv(file);
       state[side] = data;
+      window.RowMendAnalytics?.setContext({ [side === 'source' ? 'source_dataset_origin' : 'target_dataset_origin']:'user_file' });
       renderFile(side, data);
-      track(side === 'source' ? 'source_loaded' : 'target_loaded', { rows: data.rows.length, columns: data.headers.length });
+      track(side === 'source' ? 'source_loaded' : 'target_loaded', { dataset_origin:'user_file', rows: data.rows.length, columns: data.headers.length });
+      track('dataset_loaded', { area:'migration_check', dataset_side:side, dataset_origin:'user_file', file_type:(file.name.split('.').pop() || '').toLowerCase() });
       if (state.source && state.target) rebuildMappings();
       setMessage('');
     } catch (error) {
@@ -401,10 +403,12 @@
         { id: '1005', name: 'Eva Gialli', email: 'eva@example.com', status: 'ACTIVE' }
       ]
     };
+    window.RowMendAnalytics?.setContext({ source_dataset_origin:'demo', target_dataset_origin:'demo' });
     renderFile('source', state.source);
     renderFile('target', state.target);
     rebuildMappings();
-    track('migration_demo_loaded');
+    track('migration_demo_loaded', { demo:true });
+    track('dataset_loaded', { area:'migration_check', dataset_side:'both', dataset_origin:'demo', file_type:'demo' });
     setMessage('Demo loaded. Compare to see one changed, one missing and one extra record.', 'success');
   }
 

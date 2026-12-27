@@ -19,6 +19,13 @@ jobs:
           node --check project-core.js
           node --check workflow-core.js
           node --check insights-core.js
+          node --check analytics.js
+          node --check app.js
+          node --check profile-data/profile-data.js
+          node --check clean-data/clean-data.js
+          node --check data-contract/data-contract.js
+          node --check migration-check/migration-check.js
+          node --check projects/projects.js
           node --check projects/run/runner.js
       - name: Run core tests
         run: |
