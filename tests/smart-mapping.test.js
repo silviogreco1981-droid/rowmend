@@ -7,9 +7,12 @@ function mapped(source, target) {
 
 assert.strictEqual(mapped('Customer ID', 'customer_id').status, 'exact');
 assert.strictEqual(mapped('VAT Number', 'Partita IVA').targetColumn, 'Partita IVA');
+assert.strictEqual(mapped('VAT Number', 'Partita IVA').compare, false);
 assert.strictEqual(mapped('Company Name', 'Ragione Sociale').status, 'suggested');
 assert.strictEqual(mapped('E-mail', 'email').targetColumn, 'email');
 assert.strictEqual(mapped('Start Date', 'Data Inizio').targetColumn, 'Data Inizio');
+assert.strictEqual(mapped('Start Date', 'Data Inizio').compare, false);
+assert.strictEqual(mapped('', '').status, 'unmapped');
 
 const scenario = smart.suggestMappings(
   ['supplier_code','ragione_sociale','partita_iva','email_contatto','data_inizio','mystery'],
