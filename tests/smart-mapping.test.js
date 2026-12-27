@@ -38,4 +38,24 @@ assert.deepStrictEqual(
   ['email','status']
 );
 
+const migration = require('../migration-core.js');
+const integrationMappings = smart.autoMapColumns(['ID','Company Name'], ['id','Ragione Sociale']);
+const sourceRows = [{ ID:'V-100', 'Company Name':'Acme Srl' }];
+const targetRows = [{ id:'V-100', 'Ragione Sociale':'Different Srl' }];
+const safeComparison = migration.compareDatasets({
+  sourceRows, targetRows,
+  keyMappings: [integrationMappings[0]],
+  columnMappings: integrationMappings
+});
+assert.strictEqual(safeComparison.summary.changed, 0,
+  'Unconfirmed synonym suggestions must not be compared automatically');
+integrationMappings[1].compare = true;
+const confirmedComparison = migration.compareDatasets({
+  sourceRows, targetRows,
+  keyMappings: [integrationMappings[0]],
+  columnMappings: integrationMappings
+});
+assert.strictEqual(confirmedComparison.summary.changed, 1,
+  'A manually confirmed synonym mapping must be compared');
+
 console.log('Smart mapping tests passed');
