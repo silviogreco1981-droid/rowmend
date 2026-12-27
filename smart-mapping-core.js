@@ -56,6 +56,7 @@
   }
 
   function score(source, target) {
+    if (!normalize(source) || !normalize(target)) return { value: 0, reason: 'Empty column header cannot be mapped safely' };
     if (String(source) === String(target)) return { value: 1, reason: 'Exact column name' };
     const a = compact(source);
     const b = compact(target);
@@ -98,7 +99,7 @@
       const exact = first.confidence >= 98;
       return {
         sourceColumn: item.sourceColumn, targetColumn: first.targetColumn,
-        compare: true, confidence: first.confidence, reason: first.reason,
+        compare: exact, confidence: first.confidence, reason: first.reason,
         status: exact ? 'exact' : first.confidence >= 90 ? 'suggested' : 'review',
         candidates: item.candidates.slice(0, 3)
       };
