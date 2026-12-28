@@ -29,6 +29,7 @@ jobs:
           node --check migration-check/smart-mapping-ui.js
           node --check projects/projects.js
           node --check projects/run/runner.js
+          node --check clean-data/clean-data.js
       - name: Run core tests
         run: |
           for test in tests/*.test.js; do
