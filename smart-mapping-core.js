@@ -6,7 +6,7 @@
   'use strict';
 
   const GROUPS = [
-    ['id','identifier','record id','customer id','client id','vendor id','supplier id','supplier code','supplier_code','codice cliente','codice fornitore','codice vendor','codice'],
+    ['id','identifier','record id','customer id','client id','customer code','client code','customer number','client number','vendor id','supplier id','supplier code','supplier_code','codice cliente','codice fornitore','codice vendor','codice'],
     ['company name','company','business name','legal name','company legal name','ragione sociale','denominazione','nome azienda','societa','società'],
     ['vat number','vat','vat id','tax id','tax number','taxpayer id','partita iva','p iva','codice fiscale iva'],
     ['email','e mail','email address','contact email','email contact','e mail address','posta elettronica','indirizzo email','email contatto'],
