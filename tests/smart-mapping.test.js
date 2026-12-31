@@ -6,6 +6,8 @@ function mapped(source, target) {
 }
 
 assert.strictEqual(mapped('Customer ID', 'customer_id').status, 'exact');
+assert.strictEqual(mapped('Customer Code', 'client_id').targetColumn, 'client_id');
+assert.strictEqual(mapped('Customer Code', 'client_id').compare, false);
 assert.strictEqual(mapped('VAT Number', 'Partita IVA').targetColumn, 'Partita IVA');
 assert.strictEqual(mapped('VAT Number', 'Partita IVA').compare, false);
 assert.strictEqual(mapped('Company Name', 'Ragione Sociale').status, 'suggested');
